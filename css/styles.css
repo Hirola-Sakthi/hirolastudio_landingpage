@@ -9,6 +9,7 @@ body {
 }
 main {
   display: block;
+  overflow-x: clip;
 }
 .site-estate,
 .site-architecture,
