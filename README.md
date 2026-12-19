@@ -1,27 +1,14 @@
 # hirolastudio_landingpage
 
-One editable real estate landing page contains the realtor, architecture, and villa sections. The site opens directly into the landing page.
+A single landing page containing the realtor, architecture, and villa sections.
 
-## Run locally
+Run `node server.cjs` and open http://localhost:8000. No npm installation or build step is needed. The same static files can also be uploaded to a static web host.
 
-Run `npm start` and open http://localhost:8000. Serving the existing pages requires only Node.js.
+- `index.html`: all sections and navigation.
+- `css/styles.css`: page styles.
+- `js/main.js` and `js/animations.js`: animation setup and definitions.
+- Other files in `js/`: the local libraries needed by the page.
+- `assets/`: images, fonts, videos, and animation data used by the page.
+- `server.cjs`: local preview server using only Node.js built-in modules.
 
-## Files
-
-- `index.html`: all landing page sections and navigation.
-- `css/styles.css`: shared foundation and scoped section styles.
-- `js/main.js`: shared animation initialization and player integration.
-- `js/animations.js`: animation definitions for all sections.
-- `js/jquery.js`, `js/runtime.js`, `js/lottie.js`: shared vendor libraries.
-- `assets/images/`, `assets/fonts/`, `assets/videos/`, `assets/animations/`: all local media in one place.
-- `scripts/`: local server and validation checks.
-
-## Update styles
-
-Edit `index.html`, `css/styles.css`, and the animation files directly. Run `npm install` to install development tools, then `npm run format` to format the source. `npm run build` validates local asset references, section links, unique IDs, and JavaScript syntax; the site does not require a bundling step.
-
-Section classes use `arch-`, `villa-`, and `estate-` prefixes. Shared component hooks use `ui-`. Styles are scoped to their section groups to preserve typography and layout. One interaction store initializes all animations. Keep runtime element IDs intact when editing animated sections.
-
-Images and section copy are kept locally. Navigation links point to sections on this page. The old preview gallery and separate page folders are no longer part of the active site. Source backups are stored in the ignored `.checks/unified/legacy/` folder. Bundled vendor scripts retain their existing notices.
-
-Run `npm test` while the local server is running to check desktop, tablet, and mobile rendering in the installed Chrome browser, including the menu, scroll animations, horizontal gallery, testimonial slider, images, and runtime errors. Screenshots are stored in the ignored `.checks/landing/` folder.
+Edit the HTML, CSS, and animation files directly. Keep runtime element IDs intact when editing animated sections. Third-party library notices remain inside the bundled scripts.

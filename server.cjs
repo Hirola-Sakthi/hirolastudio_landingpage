@@ -2,7 +2,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const root = path.resolve(__dirname, "..");
+const root = __dirname;
 const port = Number(process.env.PORT || 8000);
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -29,16 +29,6 @@ http
         new URL(req.url, "http://localhost").pathname,
       );
       const parts = pathname.split("/").filter(Boolean);
-      const legacy = {
-        "/arch/": "#architecture",
-        "/cali/": "#living",
-        "/realtor/": "#home",
-      };
-      const oldPath = pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
-      if (legacy[oldPath]) {
-        res.writeHead(302, { Location: "/" + legacy[oldPath] }).end();
-        return;
-      }
       const allowed = ["index.html", "css", "js", "assets"];
       if (
         parts.some((part) => part.startsWith(".") || part.includes("\\")) ||
