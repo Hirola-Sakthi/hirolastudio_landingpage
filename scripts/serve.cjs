@@ -29,7 +29,17 @@ http
         new URL(req.url, "http://localhost").pathname,
       );
       const parts = pathname.split("/").filter(Boolean);
-      const allowed = ["index.html", "css", "arch", "cali", "realtor"];
+      const legacy = {
+        "/arch/": "#architecture",
+        "/cali/": "#living",
+        "/realtor/": "#home",
+      };
+      const oldPath = pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+      if (legacy[oldPath]) {
+        res.writeHead(302, { Location: "/" + legacy[oldPath] }).end();
+        return;
+      }
+      const allowed = ["index.html", "css", "js", "assets"];
       if (
         parts.some((part) => part.startsWith(".") || part.includes("\\")) ||
         (parts.length && !allowed.includes(parts[0]))
@@ -60,7 +70,7 @@ http
     }
   })
   .listen(port, "127.0.0.1", () => {
-    console.log(`Section previews running at http://localhost:${port}`);
+    console.log(`Landing page running at http://localhost:${port}`);
   })
   .on("error", (error) => {
     console.error(error.message);
