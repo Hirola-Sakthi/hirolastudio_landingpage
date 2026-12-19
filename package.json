@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "dev": "node scripts/serve.cjs",
+    "test": "node scripts/check-pages.cjs verify",
+    "build": "tailwindcss -i css/tailwind.css -o css/site.css",
+    "format": "prettier --write \"*.html\" \"{arch,cali,realtor}/index.html\" \"{arch,cali,realtor}/css/*.css\" \"css/tailwind.css\" \"scripts/*.cjs\" \"*.{json,js,md}\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "3.4.17"
+  }
+}
