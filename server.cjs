@@ -6,6 +6,8 @@ const root = __dirname;
 const port = Number(process.env.PORT || 8000);
 const types = {
   ".html": "text/html; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json",
@@ -29,7 +31,15 @@ http
         new URL(req.url, "http://localhost").pathname,
       );
       const parts = pathname.split("/").filter(Boolean);
-      const allowed = ["index.html", "css", "js", "assets"];
+      const allowed = [
+        "index.html",
+        "robots.txt",
+        "sitemap.xml",
+        "llms.txt",
+        "css",
+        "js",
+        "assets",
+      ];
       if (
         parts.some((part) => part.startsWith(".") || part.includes("\\")) ||
         (parts.length && !allowed.includes(parts[0]))
