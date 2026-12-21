@@ -260,7 +260,7 @@ body.hirola-modal-open{overflow:hidden}
 @media(max-width:767px){:where(.site-estate) .estate-brand-navbar{width:105px;height:50px}.hirola-floating-contact{right:12px;bottom:12px}.hirola-floating-contact a{width:52px;height:52px}}
 @media(max-width:767px){:where(.site-architecture) .arch-hero-mask.arch-variant-2{margin-top:-18px;padding-bottom:38px}:where(.site-architecture) .arch-hero-heading.arch-variant-1{font-size:clamp(72px,25vw,120px)}:where(.site-architecture) .arch-hero-heading.arch-variant-2{font-size:clamp(70px,23vw,112px)}}
 @media(max-width:991px){.hirola-banner-shell .arch-home-hero{height:calc(300vh - 80px)}.hirola-banner-shell .arch-hero-content{height:calc(100vh - 80px);top:80px}}
-@media(max-width:767px){.hirola-banner-shell .arch-home-hero{height:125vh;height:125svh;min-height:0}.hirola-banner-shell .arch-hero-sticky{height:125vh;height:125svh}.hirola-banner-shell .arch-hero-content{height:420px;top:0}}
+@media(max-width:767px){.hirola-banner-shell .arch-home-hero{height:430px;min-height:0}.hirola-banner-shell .arch-hero-sticky{height:430px}.hirola-banner-shell .arch-hero-content{height:420px;top:0}}
 @media(max-width:991px){.hirola-footer-grid{grid-template-columns:1fr 1fr}.hirola-footer-about{grid-column:1/-1}.hirola-footer-about p{max-width:560px}}
 @media(max-width:991px){.hirola-contact{grid-template-columns:1fr}.hirola-contact-intro>p{max-width:720px}}
 @media(max-width:991px){.hirola-faq{grid-template-columns:1fr;gap:60px}.hirola-faq-intro{position:static}.hirola-faq-intro>p{max-width:680px}}
@@ -363,8 +363,8 @@ img,video,svg{max-width:100%}
 @media(max-width:479px){
   :where(.site-estate) .estate-navbar{min-height:68px}
   :where(.site-estate) .estate-brand-navbar{width:92px;height:44px}
-  :where(.site-architecture) .arch-home-hero{height:125vh;height:125svh;min-height:0}
-  :where(.site-architecture) .arch-hero-sticky{height:125vh;height:125svh}
+  :where(.site-architecture) .arch-home-hero{height:430px;min-height:0}
+  :where(.site-architecture) .arch-hero-sticky{height:430px}
   :where(.site-architecture) .arch-hero-content{height:420px;top:0}
   :where(.site-architecture) .arch-hero-images{width:100%;height:280px;max-height:none;top:50%;transform:translateY(-50%)}
   :where(.site-architecture) .arch-hero-image-position{transform:none!important}
