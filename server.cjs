@@ -33,6 +33,7 @@ http
       const parts = pathname.split("/").filter(Boolean);
       const allowed = [
         "index.html",
+        "thank-you.html",
         "robots.txt",
         "sitemap.xml",
         "llms.txt",

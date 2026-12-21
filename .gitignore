@@ -1,1 +1,46 @@
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# PHP files (ignore all PHP files)
+/*.php
+
+# Allow important PHP files
+!/index.php
+
+
+# Logs
 *.log
+debug_log.txt
+
+# Temporary files
+/tmp/
+/temp/
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.tmp
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Uploads (optional)
+# /uploads/
+
+# PHPMailer
+/phpmailer/

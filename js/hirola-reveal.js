@@ -76,6 +76,7 @@
   let popupForm = null;
   let modalTrigger = null;
   let modalHasOpened = false;
+  let autoModalTimer = null;
 
   if (enquiryForm && modalFormSlot) {
     popupForm = enquiryForm.cloneNode(true);
@@ -92,6 +93,10 @@
 
   const openModal = (trigger = null, service = "") => {
     if (!enquiryModal) return;
+    if (autoModalTimer) {
+      clearTimeout(autoModalTimer);
+      autoModalTimer = null;
+    }
     modalTrigger = trigger;
     modalHasOpened = true;
     setSelectedService(service);
@@ -109,6 +114,7 @@
     enquiryModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("hirola-modal-open");
     modalTrigger?.focus();
+    autoModalTimer = setTimeout(() => openModal(), 20000);
   };
 
   const popupTriggers = [
@@ -151,24 +157,7 @@
     if (event.key === "Escape" && enquiryModal?.classList.contains("is-open")) closeModal();
   });
 
-  document.querySelectorAll(".hirola-enquiry-form").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const message = [
-        "Hi Hirola Studios, I would like to discuss a project.",
-        "",
-        "Name: " + data.get("fullname"),
-        "Phone: " + data.get("phone"),
-        "Email: " + data.get("email"),
-        "Service: " + data.get("service"),
-        "Message: " + data.get("message")
-      ].join("\n");
-      window.open("https://wa.me/919916113646?text=" + encodeURIComponent(message), "_blank", "noopener");
-    });
-  });
-
-  setTimeout(() => {
+  autoModalTimer = setTimeout(() => {
     if (!modalHasOpened) openModal();
   }, 3000);
 
