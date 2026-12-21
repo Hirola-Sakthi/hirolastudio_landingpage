@@ -393,6 +393,7 @@ img,video,svg{max-width:100%}
   :where(.site-architecture) .arch-intro-wrapper,
   :where(.site-architecture) .arch-intro-heading{font-size:clamp(40px,11vw,46px)}
   :where(.site-architecture) .arch-home-fill-text{height:560px;padding-bottom:0}
+  :where(.site-architecture) .arch-intro-copy-container{padding-top:50px;padding-bottom:50px}
   .hirola-service-card{min-height:205px;padding-left:76px;padding-right:46px}
   .hirola-service-card h3{font-size:21px}
   .hirola-service-card p{font-size:12px}
