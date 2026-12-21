@@ -5,6 +5,11 @@
 @font-face{font-family:Aspekta;src:url("../assets/fonts/hirola-aspekta-700.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:"Nanum Pen Script";src:url("../assets/fonts/hirola-nanum-pen.woff2") format("woff2");font-weight:400;font-display:swap}
 
+@keyframes hirola-mobile-tile-spread{
+  from{opacity:0;transform:translate(var(--spread-x),var(--spread-y)) scale(.42);clip-path:inset(28% 28% 28% 28%)}
+  to{opacity:1;transform:translate(0,0) scale(1);clip-path:inset(0 0 0 0)}
+}
+
 :where(.site-estate){
   --color--light:#0e0e0e;
   --color--dark:#f2eee7;
@@ -81,7 +86,7 @@ header,nav,footer{background-color:#141414!important}
 :where(.site-architecture) .arch-hero-mask.arch-variant-2{margin-top:clamp(-54px,-3vw,-24px);padding:0 0 clamp(42px,5vw,76px);overflow:visible}
 :where(.site-architecture) .arch-hero-heading.arch-variant-1{color:#f2eee7;font-family:Aspekta,Arial,sans-serif;font-size:clamp(92px,16vw,230px);font-weight:500;line-height:.82;letter-spacing:-.065em}
 :where(.site-architecture) .arch-hero-heading.arch-variant-2{color:#ffff00;font-family:"Nanum Pen Script",cursive;font-size:clamp(88px,13vw,190px);font-weight:400;line-height:1;padding:0;text-shadow:0 4px 30px rgba(255,255,0,.08)}
-:where(.site-architecture) .arch-home-hero-paragraph{max-width:780px;margin-right:auto;margin-left:auto;color:#f2eee7;font-family:Aspekta,Arial,sans-serif;font-size:clamp(16px,1.3vw,20px);font-weight:400;line-height:1.65;text-align:center}
+:where(.site-architecture) .arch-home-hero-paragraph{max-width:900px;margin-right:auto;margin-left:auto;color:#f2eee7;font-family:Aspekta,Arial,sans-serif;font-size:clamp(20px,1.7vw,28px);font-weight:400;line-height:1.55;text-align:center}
 :where(.site-architecture) .arch-home-hero-paragraph p{margin:0}
 .hirola-banner-shell{position:relative;z-index:1;background:#141414}
 .hirola-banner-shell .arch-home-hero{height:calc(300vh - 92px)}
@@ -117,9 +122,9 @@ header,nav,footer{background-color:#141414!important}
 .hirola-faq h2{margin:0;color:#f2eee7;font-size:clamp(36px,4.2vw,64px);font-weight:500;line-height:.98;letter-spacing:-.045em}
 .hirola-faq h2 em{color:#ffff00;font-family:"Nanum Pen Script",cursive;font-size:1.22em;font-weight:400;letter-spacing:0}
 .hirola-faq-intro>p{max-width:480px;margin:32px 0;color:#a3a39e;font-size:17px;line-height:1.7}
-.hirola-faq-list{border-top:1px solid #393939}
-.hirola-faq details{border-bottom:1px solid #393939;transition:border-color .25s}
-.hirola-faq details[open]{border-color:#ffff00}
+.hirola-faq-list{border-top:1px solid rgba(255,255,255,.18)}
+.hirola-faq details{border-bottom:1px solid rgba(255,255,255,.18);transition:border-color .25s}
+.hirola-faq details[open]{border-color:rgba(255,255,255,.38)}
 .hirola-faq summary{display:grid;grid-template-columns:1fr 36px;align-items:center;gap:16px;padding:30px 0;list-style:none;cursor:pointer}
 .hirola-faq summary::-webkit-details-marker{display:none}
 .hirola-faq summary strong{font-size:clamp(18px,1.7vw,26px);font-weight:500;line-height:1.3;transition:color .2s}
@@ -133,7 +138,6 @@ header,nav,footer{background-color:#141414!important}
 .hirola-contact:before{display:none}
 .hirola-contact-intro,.hirola-enquiry-form{position:relative;z-index:1}
 .hirola-contact-kicker{display:inline-flex;align-items:center;gap:12px;color:#ffff00;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.hirola-contact-kicker:before{content:"";width:42px;height:2px;background:#ffff00}
 .hirola-contact h2{max-width:680px;margin:28px 0;font-size:clamp(36px,4.2vw,64px);font-weight:500;line-height:.98;letter-spacing:-.045em}
 .hirola-contact h2 em{display:inline-block;color:#ffff00;font-family:"Nanum Pen Script",cursive;font-size:1.05em;font-weight:400;letter-spacing:0}
 .hirola-contact-intro>p{max-width:580px;color:#a3a39e;font-size:clamp(16px,1.4vw,20px);line-height:1.7}
@@ -256,6 +260,7 @@ body.hirola-modal-open{overflow:hidden}
 @media(max-width:767px){:where(.site-estate) .estate-brand-navbar{width:105px;height:50px}.hirola-floating-contact{right:12px;bottom:12px}.hirola-floating-contact a{width:52px;height:52px}}
 @media(max-width:767px){:where(.site-architecture) .arch-hero-mask.arch-variant-2{margin-top:-18px;padding-bottom:38px}:where(.site-architecture) .arch-hero-heading.arch-variant-1{font-size:clamp(72px,25vw,120px)}:where(.site-architecture) .arch-hero-heading.arch-variant-2{font-size:clamp(70px,23vw,112px)}}
 @media(max-width:991px){.hirola-banner-shell .arch-home-hero{height:calc(300vh - 80px)}.hirola-banner-shell .arch-hero-content{height:calc(100vh - 80px);top:80px}}
+@media(max-width:767px){.hirola-banner-shell .arch-home-hero{height:125vh;height:125svh;min-height:0}.hirola-banner-shell .arch-hero-sticky{height:125vh;height:125svh}.hirola-banner-shell .arch-hero-content{height:420px;top:0}}
 @media(max-width:991px){.hirola-footer-grid{grid-template-columns:1fr 1fr}.hirola-footer-about{grid-column:1/-1}.hirola-footer-about p{max-width:560px}}
 @media(max-width:991px){.hirola-contact{grid-template-columns:1fr}.hirola-contact-intro>p{max-width:720px}}
 @media(max-width:991px){.hirola-faq{grid-template-columns:1fr;gap:60px}.hirola-faq-intro{position:static}.hirola-faq-intro>p{max-width:680px}}
@@ -263,7 +268,16 @@ body.hirola-modal-open{overflow:hidden}
 @media(max-width:767px){:where(.site-villa) .villa-layout-horizontal-item{padding:24px}:where(.site-villa) .villa-inside-horizontal-item{height:68vh;border-radius:16px}:where(.site-villa) .villa-overlay-horizontal{padding:28px}}
 @media(max-width:1100px){.hirola-services-grid{grid-template-columns:repeat(2,1fr)}.hirola-services-head{align-items:start}.hirola-service-featured{grid-column:auto}}
 @media(max-width:600px){.hirola-footer{padding-top:60px}.hirola-footer-grid{grid-template-columns:1fr}.hirola-footer-about{grid-column:auto}.hirola-footer-bottom{margin-top:50px;flex-direction:column}}
-@media(max-width:767px){.hirola-reveal{height:220vh}.hirola-reveal-sticky{padding:14px}.hirola-reveal-heading{display:block;margin-bottom:16px}.hirola-reveal-heading h2{margin-top:8px}.hirola-reveal-frame{height:68vh}.hirola-reveal-copy{padding:14px 16px}.hirola-reveal-control{width:46px;height:46px;right:14px;bottom:14px}}
+@media(max-width:767px){
+  .hirola-reveal{height:150vh;height:150svh}
+  .hirola-reveal-sticky{height:100vh;height:100svh;padding:18px;box-sizing:border-box}
+  .hirola-reveal-heading{display:block;margin-bottom:16px}
+  .hirola-reveal-heading h2{margin-top:8px}
+  .hirola-reveal-frame{width:min(100%,420px);height:auto;max-height:58vh;max-height:58svh;aspect-ratio:1/1;border-radius:20px}
+  .hirola-reveal-video{object-fit:cover;object-position:center center}
+  .hirola-reveal-copy{padding:14px 16px}
+  .hirola-reveal-control{width:46px;height:46px;right:14px;bottom:14px}
+}
 @media(max-width:600px){.hirola-contact{padding-inline:18px}.hirola-contact h2{font-size:36px}.hirola-enquiry-form{padding:25px 20px;border-radius:18px}.hirola-form-grid{grid-template-columns:1fr;gap:24px}.hirola-message-field{grid-column:auto}}
 @media(max-width:600px){.hirola-faq{padding:75px 18px;gap:48px}.hirola-faq h2{font-size:36px}.hirola-faq summary{grid-template-columns:1fr 32px;gap:10px;padding:24px 0}.hirola-faq summary i{width:30px;height:30px}.hirola-faq details>p{margin:-4px 42px 25px 0;font-size:15px}}
 @media(max-width:700px){.hirola-services{padding-inline:18px}.hirola-services-head{display:block}.hirola-services-head>p{margin-top:28px}.hirola-services-grid{grid-template-columns:1fr}.hirola-service-card{min-height:210px;padding-right:52px}}
@@ -340,7 +354,7 @@ img,video,svg{max-width:100%}
   :where(.site-estate) #values{padding-top:70px;padding-bottom:70px}
   :where(.site-estate) #values .estate-grid-values-halves{gap:18px}
   :where(.site-estate) #values .estate-tile-value-sticky{min-height:290px;padding:26px 18px}
-  :where(.site-architecture) .arch-home-hero-paragraph{padding-right:18px;padding-left:18px;font-size:16px}
+  :where(.site-architecture) .arch-home-hero-paragraph{padding-right:18px;padding-left:18px;font-size:18px}
   :where(.site-architecture) .arch-carousel-section{padding-top:68px;padding-bottom:68px}
   :where(.site-architecture) .arch-carousel-heading{font-size:clamp(46px,14vw,82px);line-height:.95}
   .hirola-faq{gap:42px}.hirola-contact{gap:42px}
@@ -349,8 +363,36 @@ img,video,svg{max-width:100%}
 @media(max-width:479px){
   :where(.site-estate) .estate-navbar{min-height:68px}
   :where(.site-estate) .estate-brand-navbar{width:92px;height:44px}
+  :where(.site-architecture) .arch-home-hero{height:125vh;height:125svh;min-height:0}
+  :where(.site-architecture) .arch-hero-sticky{height:125vh;height:125svh}
+  :where(.site-architecture) .arch-hero-content{height:420px;top:0}
+  :where(.site-architecture) .arch-hero-images{width:100%;height:280px;max-height:none;top:50%;transform:translateY(-50%)}
+  :where(.site-architecture) .arch-hero-image-position{transform:none!important}
+  :where(.site-architecture) .arch-hero-image-wrapper{width:100%!important;height:100%!important;opacity:0;clip-path:inset(48% 48% 48% 48%)}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-wrapper{animation:hirola-mobile-tile-spread .9s cubic-bezier(.2,.78,.2,1) forwards}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-6 .arch-hero-image-wrapper{--spread-x:130px;--spread-y:102px}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-3 .arch-hero-image-wrapper{--spread-x:0px;--spread-y:30px}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-5 .arch-hero-image-wrapper{--spread-x:-113px;--spread-y:56px}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-4 .arch-hero-image-wrapper{--spread-x:116px;--spread-y:-55px}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-2 .arch-hero-image-wrapper{--spread-x:22px;--spread-y:-92px}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-1 .arch-hero-image-wrapper{--spread-x:-123px;--spread-y:-83px}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-6 .arch-hero-image-wrapper{animation-delay:.02s}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-3 .arch-hero-image-wrapper{animation-delay:.08s}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-5 .arch-hero-image-wrapper{animation-delay:.14s}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-4 .arch-hero-image-wrapper{animation-delay:.20s}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-2 .arch-hero-image-wrapper{animation-delay:.26s}
+  :where(.site-architecture) .arch-home-hero.hirola-mobile-animate .arch-hero-image-position.arch-variant-1 .arch-hero-image-wrapper{animation-delay:.32s}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-6{width:105px;height:68px;top:4px;bottom:auto;left:18px;right:auto;margin:0}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-3{width:120px;height:172px;top:24px;bottom:auto;left:calc(50% - 60px);right:auto;margin:0}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-5{width:145px;height:96px;top:36px;bottom:auto;left:auto;right:14px;margin:0}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-4{width:168px;height:106px;top:142px;bottom:auto;left:0;right:auto;margin:0}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-2{width:180px;height:96px;top:auto;bottom:0;left:88px;right:auto;margin:0}
+  :where(.site-architecture) .arch-hero-image-position.arch-variant-1{width:154px;height:94px;top:auto;bottom:10px;left:auto;right:0;margin:0}
   :where(.site-architecture) .arch-hero-heading.arch-variant-1{font-size:clamp(58px,23vw,92px)}
   :where(.site-architecture) .arch-hero-heading.arch-variant-2{font-size:clamp(56px,21vw,88px)}
+  :where(.site-architecture) .arch-intro-wrapper,
+  :where(.site-architecture) .arch-intro-heading{font-size:clamp(40px,11vw,46px)}
+  :where(.site-architecture) .arch-home-fill-text{height:560px;padding-bottom:0}
   .hirola-service-card{min-height:205px;padding-left:76px;padding-right:46px}
   .hirola-service-card h3{font-size:21px}
   .hirola-service-card p{font-size:12px}
@@ -391,6 +433,17 @@ img,video,svg{max-width:100%}
   padding-top:90px!important;
   padding-bottom:90px!important;
 }
+@media(max-width:767px){
+  :where(.site-estate) #about{
+    padding-top:32px!important;
+    padding-bottom:64px!important;
+  }
+  :where(.site-estate) #about .estate-group-visual-combo-halves,
+  :where(.site-estate) #about .estate-right-combo-halves-story{
+    opacity:1!important;
+    transform:none!important;
+  }
+}
 :where(.site-villa) #gallery{
   padding-top:90px!important;
   padding-bottom:0!important;
@@ -398,6 +451,23 @@ img,video,svg{max-width:100%}
 :where(.site-villa) .villa-track{
   padding-top:0!important;
   padding-bottom:90px!important;
+}
+@media(max-width:767px){
+  :where(.site-estate) #about,
+  :where(.site-estate) #testimonials,
+  :where(.site-estate) #services,
+  :where(.site-estate) #values,
+  :where(.site-villa) #living,
+  :where(.site-architecture) .arch-carousel-section,
+  .hirola-services,
+  .hirola-contact,
+  .hirola-faq{
+    padding-top:50px!important;
+    padding-bottom:50px!important;
+  }
+  :where(.site-villa) #gallery{padding-top:50px!important;padding-bottom:24px!important}
+  :where(.site-villa) .villa-track{padding-bottom:50px!important}
+  :where(.site-estate) #services{padding-top:80px!important}
 }
 :where(.site-estate) #testimonials,
 :where(.site-estate) #testimonials .estate-group-accent-testimonial{

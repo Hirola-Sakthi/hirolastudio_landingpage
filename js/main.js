@@ -38,3 +38,28 @@ document
   });
 
 window.Webflow.require("ix2").init(window.siteInteractions);
+/* Keep the mobile banner collage aligned while revealing its tiles on entry. */
+document.addEventListener("DOMContentLoaded", function () {
+  var mobileHero = document.querySelector(".site-architecture .arch-home-hero");
+  if (!mobileHero || !window.matchMedia("(max-width: 479px)").matches) return;
+  var mobileHeroFrame = mobileHero.querySelector(".arch-hero-content") || mobileHero;
+
+  var revealMobileHero = function () {
+    mobileHero.classList.add("hirola-mobile-animate");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    revealMobileHero();
+    return;
+  }
+
+  var mobileHeroObserver = new IntersectionObserver(
+    function (entries, observer) {
+      if (!entries[0].isIntersecting) return;
+      revealMobileHero();
+      observer.disconnect();
+    },
+    { threshold: 0.55 },
+  );
+  mobileHeroObserver.observe(mobileHeroFrame);
+});
