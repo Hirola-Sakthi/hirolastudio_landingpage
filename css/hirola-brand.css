@@ -274,10 +274,10 @@ body.hirola-modal-open{overflow:hidden}
 @media(max-width:600px){.hirola-footer{padding-top:60px}.hirola-footer-grid{grid-template-columns:1fr}.hirola-footer-about{grid-column:auto}.hirola-footer-bottom{margin-top:50px;flex-direction:column}}
 @media(max-width:767px){
   .hirola-reveal{height:150vh;height:150svh}
-  .hirola-reveal-sticky{height:100vh;height:100svh;padding:18px;box-sizing:border-box}
+  .hirola-reveal-sticky{height:75vh;height:75svh;padding:18px;box-sizing:border-box}
   .hirola-reveal-heading{display:block;margin-bottom:16px}
   .hirola-reveal-heading h2{margin-top:8px}
-  .hirola-reveal-frame{width:min(100%,420px);height:auto;max-height:58vh;max-height:58svh;aspect-ratio:1/1;border-radius:20px}
+  .hirola-reveal-frame{width:min(100%,420px);height:auto;max-height:none;aspect-ratio:16/9;margin-right:auto;margin-left:auto;border-radius:20px}
   .hirola-reveal-video{object-fit:cover;object-position:center center}
   .hirola-reveal-copy{padding:14px 16px}
   .hirola-reveal-control{width:46px;height:46px;right:14px;bottom:14px}
@@ -350,7 +350,7 @@ img,video,svg{max-width:100%}
   :where(.site-villa) .villa-single-sticky-feature>div{font-size:16px;line-height:1.65}
   :where(.site-estate) #testimonials .estate-group-accent-testimonial{padding:28px 20px}
   :where(.site-estate) #testimonials .estate-text-testimonial-slider{font-size:22px;line-height:1.5}
-  :where(.site-estate) #testimonials .estate-group-image-testimonial-slider{width:210px;height:210px}
+  :where(.site-estate) #testimonials .estate-group-image-testimonial-slider{width:210px;height:210px;margin-right:auto;margin-left:auto}
   :where(.site-estate) #services{padding-top:68px;padding-bottom:68px}
   :where(.site-estate) #services .estate-center-heading{margin-bottom:42px}
   :where(.site-estate) #services .estate-grid-target-halves{gap:22px}
@@ -408,7 +408,12 @@ img,video,svg{max-width:100%}
   :where(.site-estate) #values .estate-grid-values-halves{grid-template-columns:1fr}
   :where(.site-estate) #values .estate-column-values-halves{gap:18px}
   :where(.site-estate) #values .estate-column-values-halves.estate-move-down-column{margin-top:0}
-  :where(.site-estate) #values .estate-tile-value-sticky{min-height:250px}
+  :where(.site-estate) #values .estate-tile-value-sticky{min-height:210px;padding:20px 14px;gap:24px}
+  :where(.site-estate) #values .estate-circle-check-values-sticky{width:64px;height:64px}
+  :where(.site-estate) #values .estate-icon-check-in-circle{width:30px;height:30px}
+  :where(.site-estate) #values .estate-bottom-values-halves{gap:12px}
+  :where(.site-estate) #values .estate-bottom-values-halves h3{font-size:28px}
+  :where(.site-estate) #values .estate-paragraph-small{font-size:15px}
   .hirola-contact-cta{width:min(100%,240px)}
   .hirola-enquiry-form{padding:22px 16px}
   .hirola-faq summary strong{font-size:17px}
@@ -474,7 +479,48 @@ img,video,svg{max-width:100%}
   :where(.site-villa) .villa-track{padding-bottom:50px!important}
   :where(.site-estate) #services{padding-top:80px!important}
 }
+@media(max-width:600px){
+  :where(.site-architecture) .arch-carousel-section{padding-top:24px!important;padding-bottom:24px!important}
+  :where(.site-architecture) .arch-home-carousel{height:350px}
+}
 :where(.site-estate) #testimonials,
 :where(.site-estate) #testimonials .estate-group-accent-testimonial{
   background:#141414!important;
+}
+
+/* Consistent typography across mobile layouts */
+@media(max-width:767px){
+  #main-content h1:not(.arch-hero-heading):not(.arch-carousel-heading){font-size:40px!important;line-height:1.05!important;letter-spacing:-.035em}
+  #main-content h2:not(.arch-hero-heading):not(.arch-intro-heading){font-size:34px!important;line-height:1.08!important;letter-spacing:-.03em}
+  #main-content h3{font-size:24px!important;line-height:1.2!important;letter-spacing:-.015em}
+  #main-content p,
+  #main-content .estate-paragraph-big,
+  #main-content .estate-paragraph-small,
+  #main-content .hirola-about-copy,
+  #main-content .hirola-values-statement,
+  #main-content .villa-single-sticky-feature>div{font-size:16px!important;line-height:1.6!important}
+  #main-content .estate-text-testimonial-slider{font-size:19px!important;line-height:1.5!important}
+  #main-content .estate-text-name-testimonial-small{font-size:16px!important;line-height:1.4!important}
+  #main-content button,
+  #main-content input,
+  #main-content select,
+  #main-content textarea{font-size:16px}
+  #main-content .estate-cta,
+  #main-content .estate-link-arrow,
+  #main-content .hirola-contact-cta{font-size:11px!important}
+  .hirola-footer h3{font-size:20px!important}
+  .hirola-footer p,
+  .hirola-footer a,
+  .hirola-footer address{font-size:14px;line-height:1.6}
+}
+@media(max-width:479px){
+  #main-content h1:not(.arch-hero-heading):not(.arch-carousel-heading){font-size:36px!important}
+  #main-content h2:not(.arch-hero-heading):not(.arch-intro-heading){font-size:30px!important}
+  #main-content h3{font-size:22px!important}
+  #main-content p,
+  #main-content .estate-paragraph-big,
+  #main-content .estate-paragraph-small,
+  #main-content .hirola-about-copy,
+  #main-content .hirola-values-statement,
+  #main-content .villa-single-sticky-feature>div{font-size:15px!important}
 }
