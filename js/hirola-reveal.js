@@ -203,3 +203,84 @@
   });
   update();
 })();
+
+// Page each strip by the number of cards visible at this breakpoint.
+document.querySelectorAll(".gallery-controls [data-step]").forEach((button) => {
+  const strip = document.getElementById(button.getAttribute("aria-controls"));
+  if (!strip || strip.children.length < 2) return;
+
+  button.addEventListener("click", () => {
+    const [first, second] = strip.children;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const columns = Number(getComputedStyle(strip).getPropertyValue("--columns"));
+    const pages = Math.ceil(strip.children.length / columns);
+    const pageWidth = step * columns;
+    const current = Math.round(strip.scrollLeft / pageWidth);
+    const next = (current + Number(button.dataset.step) + pages) % pages;
+    const wrap = Math.abs(next - current) > 1;
+    strip.scrollTo({ left: next * pageWidth, behavior: wrap ? "instant" : "auto" });
+  });
+});
+
+// Rotate visible testimonials, leaving the gallery manual.
+(() => {
+  const reviews = document.getElementById("client-reviews");
+  if (!reviews || reviews.children.length < 2) return;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let timer;
+
+  const navigation = document.querySelector(".review-dots");
+  const cards = Array.from(reviews.children);
+  const dots = cards.map((card, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Show testimonial from " + card.querySelector("figcaption span").firstChild.textContent);
+    dot.setAttribute("aria-controls", reviews.id);
+    dot.addEventListener("click", () => {
+      show(index);
+      schedule();
+    });
+    navigation.append(dot);
+    return dot;
+  });
+
+  function currentIndex() {
+    return Math.round(reviews.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft));
+  }
+
+  function show(index) {
+    reviews.scrollTo({
+      left: cards[index].offsetLeft - cards[0].offsetLeft,
+      behavior: Math.abs(index - currentIndex()) > 1 ? "instant" : "auto"
+    });
+  }
+
+  function updateDots() {
+    const active = currentIndex();
+    dots.forEach((dot, index) => dot.setAttribute("aria-current", String(index === active)));
+  }
+  reviews.addEventListener("scroll", updateDots);
+  updateDots();
+
+  function advance() {
+    show((currentIndex() + 1) % cards.length);
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    if (visible && !document.hidden && !motion.matches && !reviews.matches(":hover, :focus-within")) {
+      timer = setInterval(advance, 3000);
+    }
+  }
+
+  motion.addEventListener("change", schedule);
+  document.addEventListener("visibilitychange", schedule);
+  for (const event of ["mouseenter", "mouseleave", "focus", "blur"]) {
+    reviews.addEventListener(event, schedule);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(reviews);
+})();
