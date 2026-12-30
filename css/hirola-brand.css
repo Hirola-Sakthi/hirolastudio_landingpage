@@ -697,7 +697,7 @@ img,video,svg{max-width:100%}
   line-height:1.35;
 }
 .review-card figcaption::after {width:78px;transform:rotate(180deg);background:#202020;margin-left:auto}
-.review-card img {width:82px;height:82px;border-radius:50%;object-fit:cover;padding:4px;border:1px solid #d5c72a}
+.review-card img {width:56px;height:56px;border-radius:50%;object-fit:cover;padding:2px;flex:none;border:1px solid #d5c72a}
 .review-card small {display:block;font-size:13px;font-weight:600;line-height:1.4;color:#aaa;letter-spacing:.045em;text-transform:uppercase;margin-top:6px}
 /* Keep the dot hit area without adding to the section's bottom spacing. */
 .review-dots {display:flex;justify-content:center;margin:18px 0 -14px}
@@ -718,6 +718,6 @@ img,video,svg{max-width:100%}
   .review-card blockquote {font-size:20px;padding:22px 0}
   .review-card figcaption {padding:18px 0;gap:12px;font-size:17px}
   .review-card small {font-size:10px}
-  .review-card img {width:56px;height:56px}
+  .review-card img {width:44px;height:44px}
   .review-card figcaption::after {width:36px}
 }
