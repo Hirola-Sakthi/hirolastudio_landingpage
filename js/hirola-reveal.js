@@ -130,6 +130,10 @@
   ].join(",");
 
   document.querySelectorAll(popupTriggers).forEach((link) => {
+    if (link.hasAttribute("data-contact-nav")) {
+      link.addEventListener("click", () => clearTimeout(autoModalTimer));
+      return;
+    }
     if (link.tagName === "A") {
       link.removeAttribute("href");
       link.setAttribute("role", "button");
@@ -168,6 +172,7 @@
   const video = section.querySelector(".hirola-reveal-video");
   const control = section.querySelector(".hirola-reveal-control");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let videoStarted = false;
   let ticking = false;
 
   const update = () => {
@@ -175,9 +180,10 @@
     const distance = Math.max(1, section.offsetHeight - innerHeight);
     const raw = Math.min(1, Math.max(0, -rect.top / distance));
     const progress = raw < .12 ? 0 : raw > .72 ? 1 : (raw - .12) / .6;
-    section.style.setProperty("--reveal-progress", progress.toFixed(4));
-    if (progress > .12 && !reducedMotion && video.paused) video.play().catch(() => {});
-    if (progress <= .04 && !video.paused) video.pause();
+    // Keep the panels closed while the video still shows the same poster.
+    section.style.setProperty("--reveal-progress", videoStarted ? progress.toFixed(4) : "0");
+    if (progress > 0 && !reducedMotion && video.paused) video.play().catch(() => {});
+    if (progress === 0 && !video.paused) video.pause();
     ticking = false;
   };
 
@@ -188,6 +194,10 @@
     }
   };
 
+  video.addEventListener("playing", () => {
+    videoStarted = true;
+    requestUpdate();
+  }, { once: true });
   addEventListener("scroll", requestUpdate, { passive: true });
   addEventListener("resize", requestUpdate);
   control?.addEventListener("click", () => {
