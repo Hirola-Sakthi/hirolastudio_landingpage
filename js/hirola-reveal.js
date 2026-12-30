@@ -114,7 +114,7 @@
     enquiryModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("hirola-modal-open");
     modalTrigger?.focus();
-    autoModalTimer = setTimeout(() => openModal(), 20000);
+    autoModalTimer = setTimeout(() => openModal(), 40000);
   };
 
   const popupTriggers = [
